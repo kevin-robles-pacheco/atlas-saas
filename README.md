@@ -85,7 +85,12 @@ dotnet test
 
 ## Libro (PDF/guía)
 
-El libro acompaña al proyecto con explicación técnica y decisiones de arquitectura. Si ya publicaste el PDF/EPUB en una plataforma (Gumroad, Leanpub, Amazon, etc.), aquí conviene incluir el enlace para compra/descarga.
+El libro acompaña al proyecto con explicación técnica y decisiones de arquitectura.
+
+- **Español:** *Atlas SaaS — Cómo construir un SaaS multiempresa moderno con ASP.NET Core*
+- **English:** *Atlas SaaS — How to Build a Modern Multi-Tenant SaaS with ASP.NET Core*
+
+Si publicas en Gumroad, Leanpub o Amazon KDP, incluye aquí el enlace de compra/descarga.
 
 ## Licencia
 

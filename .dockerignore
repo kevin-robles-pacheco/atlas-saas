@@ -1,0 +1,33 @@
+# Salidas de build y objetos
+**/bin/
+**/obj/
+**/out/
+
+# IDE y caches
+**/.vs/
+**/.vscode/
+**/.idea/
+**/*.user
+**/*.suo
+**/*.userprefs
+
+# Sistema operativo
+**/.DS_Store
+**/Thumbs.db
+
+# Resultados de tests
+**/TestResults/
+**/*.trx
+**/coverage*/
+
+# Secrets locales y entorno (NUNCA al contexto Docker)
+**/.env
+**/.env.*
+!**/.env.example
+
+# Recursos generados (no entran en imagen de la API)
+dist/
+book/
+
+# Si publicas binarios a ECR mas tarde, este folder no debe filtrarse
+**/*.pdb

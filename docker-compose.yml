@@ -1,0 +1,41 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: atlas-postgres
+    environment:
+      POSTGRES_DB: atlas_saas
+      POSTGRES_USER: atlas
+      POSTGRES_PASSWORD: atlas
+    ports:
+      - "5432:5432"
+    volumes:
+      - atlas_pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U atlas -d atlas_saas"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  atlas-api:
+    build:
+      context: .
+      dockerfile: Atlas.Api/Dockerfile
+    image: atlas-saas-api:dev
+    container_name: atlas-api
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_URLS: http://+:8080
+      ConnectionStrings__Atlas: Host=postgres;Port=5432;Database=atlas_saas;Username=atlas;Password=atlas
+      Jwt__Issuer: Atlas.SaaS
+      Jwt__Audience: Atlas.SaaS
+      Jwt__Key: local-development-key-change-this-value-32chars
+      Jwt__ExpirationMinutes: "120"
+    ports:
+      - "8080:8080"
+    restart: unless-stopped
+
+volumes:
+  atlas_pg_data:
